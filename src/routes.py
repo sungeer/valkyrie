@@ -2,6 +2,7 @@ from starlette.routing import Route
 
 from src.domains.health import views as health_views
 from src.domains.users import views as user_views
+from src.domains.chat import views as chat_views
 
 routes = [
     # 健康检查
@@ -13,4 +14,7 @@ routes = [
     Route('/users.create', user_views.create_user, methods=['POST']),
     Route('/users.update', user_views.update_display_name, methods=['POST']),
     Route('/users.delete', user_views.delete_user, methods=['POST']),
+
+    # 流式输出
+    Route('/chat.stream', chat_views.stream, methods=['POST']),
 ]
