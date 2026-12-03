@@ -15,8 +15,6 @@ class _AsyncClientHolder:
         self._client = None
 
     def init(self):
-        # 默认 100 条连接
-        # self._client = httpx2.AsyncClient(timeout=5.0, verify=False)
         self._client = httpx2.AsyncClient(
             timeout=httpx2.Timeout(
                 connect=5.0,  # 连接阶段快速失败
@@ -25,9 +23,8 @@ class _AsyncClientHolder:
                 pool=5.0  # 池排队超时
             ),
             limits=httpx2.Limits(
-                max_connections=900,  # 同一时刻允许建立的总连接数上限,包括正在使用中的 + 空闲的
-                # max_keepalive_connections=200,  # 连接池里允许保留的空闲连接数上限,约为 max 的 25%
-                keepalive_expiry=0.0,  # 复用有效期,小于服务端的超时时间
+                max_connections=100,  # 默认 100 条连接
+                keepalive_expiry=None,  # 复用有效期
             ),
             verify=False,
         )
